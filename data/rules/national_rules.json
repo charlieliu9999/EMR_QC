@@ -1,0 +1,135 @@
+[
+  {
+    "id": "QC-COMP-001",
+    "title": "入院记录必须存在",
+    "category": "完整性",
+    "severity": "严重缺陷",
+    "source": "《病历书写基本规范》(卫医政发〔2010〕11号)第十一条",
+    "check": {"type": "doc_required", "doc_type": "入院记录"},
+    "suggestion": "住院病历必须书写入院记录"
+  },
+  {
+    "id": "QC-COMP-002",
+    "title": "首次病程记录必须存在",
+    "category": "完整性",
+    "severity": "严重缺陷",
+    "source": "《病历书写基本规范》第二十二条",
+    "check": {"type": "doc_required", "doc_type": "首次病程记录"}
+  },
+  {
+    "id": "QC-COMP-003",
+    "title": "出院记录必须存在",
+    "category": "完整性",
+    "severity": "主要缺陷",
+    "source": "《病历书写基本规范》第二十六条",
+    "check": {"type": "doc_required", "doc_type": "出院记录"}
+  },
+  {
+    "id": "QC-COMP-010",
+    "title": "入院记录-主诉必填",
+    "category": "完整性",
+    "severity": "主要缺陷",
+    "source": "《病历书写基本规范》第十二条",
+    "check": {"type": "doc_field_required", "doc_type": "入院记录", "field": "主诉"}
+  },
+  {
+    "id": "QC-COMP-011",
+    "title": "入院记录-现病史必填",
+    "category": "完整性",
+    "severity": "主要缺陷",
+    "source": "《病历书写基本规范》第十二条",
+    "check": {"type": "doc_field_required", "doc_type": "入院记录", "field": "现病史"}
+  },
+  {
+    "id": "QC-COMP-012",
+    "title": "入院记录-既往史必填",
+    "category": "完整性",
+    "severity": "一般缺陷",
+    "source": "《病历书写基本规范》第十二条",
+    "check": {"type": "doc_field_required", "doc_type": "入院记录", "field": "既往史"}
+  },
+  {
+    "id": "QC-COMP-013",
+    "title": "入院记录-体格检查必填",
+    "category": "完整性",
+    "severity": "主要缺陷",
+    "source": "《病历书写基本规范》第十二条",
+    "check": {"type": "doc_field_required", "doc_type": "入院记录", "field": "体格检查"}
+  },
+  {
+    "id": "QC-COMP-014",
+    "title": "入院记录-初步诊断必填",
+    "category": "完整性",
+    "severity": "严重缺陷",
+    "source": "《病历书写基本规范》第十二条",
+    "check": {"type": "doc_field_required", "doc_type": "入院记录", "field": "初步诊断"}
+  },
+  {
+    "id": "QC-SIGN-001",
+    "title": "入院记录医师签名",
+    "category": "规范性",
+    "severity": "主要缺陷",
+    "source": "《病历书写基本规范》第七条/《电子病历应用管理规范(试行)》第十条",
+    "check": {"type": "signature_required", "doc_type": "入院记录", "which": "author", "require_electronic": true}
+  },
+  {
+    "id": "QC-SIGN-002",
+    "title": "首次病程记录医师签名",
+    "category": "规范性",
+    "severity": "主要缺陷",
+    "source": "《病历书写基本规范》第七条",
+    "check": {"type": "signature_required", "doc_type": "首次病程记录", "which": "author", "require_electronic": true}
+  },
+  {
+    "id": "QC-SIGN-003",
+    "title": "手术记录术者签名",
+    "category": "规范性",
+    "severity": "严重缺陷",
+    "source": "《病历书写基本规范》第二十九条",
+    "check": {"type": "signature_required", "doc_type": "手术记录", "which": "author"}
+  },
+  {
+    "id": "QC-TIME-001",
+    "title": "入院记录24小时内完成",
+    "category": "时效性",
+    "severity": "严重缺陷",
+    "source": "《病历书写基本规范》第十一条(入院记录应于患者入院后24小时内完成)",
+    "check": {"type": "timeliness", "doc_type": "入院记录", "base": "admission_time", "hours": 24, "param_key": "admission_record_hours"},
+    "suggestion": "入院记录应于入院后24小时内完成"
+  },
+  {
+    "id": "QC-TIME-002",
+    "title": "首次病程记录8小时内完成",
+    "category": "时效性",
+    "severity": "严重缺陷",
+    "source": "《病历书写基本规范》第二十二条(首次病程记录应在患者入院8小时内完成)",
+    "check": {"type": "timeliness", "doc_type": "首次病程记录", "base": "admission_time", "hours": 8, "param_key": "first_course_hours"},
+    "suggestion": "首次病程记录应于入院后8小时内完成"
+  },
+  {
+    "id": "QC-TIME-003",
+    "title": "出院记录24小时内完成",
+    "category": "时效性",
+    "severity": "主要缺陷",
+    "source": "《病历书写基本规范》第二十六条(出院记录应于患者出院后24小时内完成)",
+    "check": {"type": "timeliness", "doc_type": "出院记录", "base": "discharge_time", "hours": 24, "param_key": "discharge_record_hours"},
+    "suggestion": "出院记录应于出院后24小时内完成"
+  },
+  {
+    "id": "QC-NORM-001",
+    "title": "病历不得含占位符",
+    "category": "规范性",
+    "severity": "一般缺陷",
+    "source": "《病历书写基本规范》第三条(客观、真实、准确)",
+    "check": {"type": "text_forbidden", "doc_type": "入院记录", "words": ["XXX", "xxx", "***", "待补充", "TODO"]},
+    "suggestion": "删除占位符并填写真实内容"
+  },
+  {
+    "id": "QC-NORM-002",
+    "title": "出院记录须含出院诊断",
+    "category": "规范性",
+    "severity": "主要缺陷",
+    "source": "《病历书写基本规范》第二十六条",
+    "check": {"type": "text_pattern_required", "doc_type": "出院记录", "pattern": "出院诊断", "label": "出院诊断"}
+  }
+]
