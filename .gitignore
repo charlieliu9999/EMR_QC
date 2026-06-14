@@ -28,6 +28,7 @@ env/
 # IDE
 .vscode/
 .idea/
+.claude/
 *.swp
 *.swo
 *~
@@ -40,6 +41,7 @@ Thumbs.db
 *.log
 .cache/
 .pytest_cache/
+push_to_github.sh
 
 # Keep reports directory but ignore generated files
 reports/*.txt
